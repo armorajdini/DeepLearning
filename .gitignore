@@ -1,0 +1,64 @@
+# === Python Cache & Bytecode ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# === Virtual Environment ===
+.venv/
+venv/
+env/
+
+# === Jupyter Notebooks Checkpoints (falls du später welche hast) ===
+.ipynb_checkpoints/
+
+# === System / IDE ===
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# === TensorFlow / Model Artefakte ===
+models/*.h5
+models/*.keras
+models/*.ckpt
+models/*.pb
+*.tflite
+*.onnx
+
+# === Trainingsergebnisse / Logs ===
+*.log
+logs/
+checkpoints/
+events.out.tfevents.*
+
+# === Dataset & Cache ===
+data/
+!data/README.md              # erlaubt nur eine leere README-Datei im Ordner
+*.zip
+*.tar
+*.gz
+*.csv
+*.npz
+*.npy
+*.pkl
+*.cache/
+.cache/
+
+# === KaggleHub Cache ===
+/Users/*/.cache/kagglehub/
+/root/.cache/kagglehub/
+.kaggle/
+kaggle.json
+
+# === OS / Backup Files ===
+Thumbs.db
+*.bak
+*.tmp
+*.old
+
+# === Python Build Artefakte ===
+build/
+dist/
+*.egg-info/
+*.spec
