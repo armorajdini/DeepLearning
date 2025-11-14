@@ -33,17 +33,17 @@ checkpoints/
 events.out.tfevents.*
 
 # === Dataset & Cache ===
-data/
-!data/README.md              # erlaubt nur eine leere README-Datei im Ordner
-*.zip
-*.tar
-*.gz
-*.csv
-*.npz
-*.npy
-*.pkl
-*.cache/
-.cache/
+#data/
+#!data/README.md              # erlaubt nur eine leere README-Datei im Ordner
+#*.zip
+#*.tar
+#*.gz
+#*.csv
+#*.npz
+#*.npy
+#*.pkl
+#*.cache/
+#.cache/
 
 # === KaggleHub Cache ===
 /Users/*/.cache/kagglehub/
