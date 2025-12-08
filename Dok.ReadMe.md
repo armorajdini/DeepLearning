@@ -6,26 +6,6 @@ Dieses Projekt implementiert ein **Convolutional Neural Network (CNN)** zur auto
 
 ### Projektstruktur
 
-```
-traffic-sign-classification/
-│
-├── src/
-│   ├── __init__.py
-│   ├── download_data.py       # Dataset-Download über KaggleHub
-│   ├── preprocess_data.py     # Datenvorverarbeitung und Augmentation
-│   ├── model.py               # CNN-Architektur
-│   ├── train.py               # Training-Pipeline
-│   ├── evaluate.py            # Model-Evaluation und Metriken
-│   └── utils.py               # Visualisierungs-Tools
-│
-├── main.py                    # Hauptprogramm
-├── requirements.txt           # Python-Abhängigkeiten
-├── models/                    # Gespeicherte Modelle
-└── data/                      # Lokaler Dataset-Cache
-```
-
----
-
 ## 1. Technologie-Stack
 
 ### Frameworks und Bibliotheken
@@ -40,16 +20,8 @@ traffic-sign-classification/
 | Seaborn | Latest | Confusion Matrix Visualisierung |
 | KaggleHub | Latest | Automatischer Dataset-Download |
 
-### Systemanforderungen
 
-- **Python**: 3.8+
-- **GPU**: Optional (empfohlen für Training)
-- **RAM**: Minimum 4GB, empfohlen 8GB+
-- **Speicher**: ~500MB für Dataset
-
----
-
-## 2. Installation und Setup
+## 1. Installation und Setup
 
 ### Schritt 1: Repository klonen und Umgebung einrichten
 
@@ -84,7 +56,7 @@ python main.py
 
 ---
 
-## 3. Dataset: GTSRB (German Traffic Sign Recognition Benchmark)
+## 2. Dataset: GTSRB (German Traffic Sign Recognition Benchmark)
 
 ### Charakteristika
 
@@ -103,9 +75,9 @@ Das Dataset ist **unbalanciert** – einige Klassen (z.B. Geschwindigkeitsbegren
 
 ---
 
-## 4. Datenvorverarbeitung (preprocess_data.py)
+## 3. Datenvorverarbeitung (preprocess_data.py)
 
-### 4.1 Bildgröße: 32x32 Pixel
+### 3.1 Bildgröße: 32x32 Pixel
 
 **Gewählter Wert**: `img_size=(32, 32)`
 
@@ -126,7 +98,7 @@ Das Dataset ist **unbalanciert** – einige Klassen (z.B. Geschwindigkeitsbegren
    - Standard-Größe in vielen Traffic Sign Recognition Papers
    - Optimaler Trade-off für akademische Projekte
 
-### 4.2 Normalisierung: [0, 1] Bereich
+### 3.2 Normalisierung: [0, 1] Bereich
 
 **Implementierung**: `X = X / 255.0`
 
@@ -141,7 +113,7 @@ Das Dataset ist **unbalanciert** – einige Klassen (z.B. Geschwindigkeitsbegren
    - **Standardisierung (z-score)**: Nicht nötig bei Bildern mit gleichbleibender Skala
    - **[-1, 1] Normalisierung**: Funktioniert ebenfalls, aber kein Vorteil bei ReLU-Aktivierung
 
-### 4.3 Train-Test-Split: 80/20
+### 3.3 Train-Test-Split: 80/20
 
 **Parameter**: `test_size=0.2, random_state=42`
 
@@ -158,7 +130,7 @@ Das Dataset ist **unbalanciert** – einige Klassen (z.B. Geschwindigkeitsbegren
 
 ---
 
-## 5. CNN-Architektur (model.py)
+## 4. CNN-Architektur (model.py)
 
 ### Modellstruktur
 
@@ -175,7 +147,7 @@ Sequential([
 ])
 ```
 
-### 5.1 Convolutional Layers
+### 4.1 Convolutional Layers
 
 #### Layer 1: Conv2D(32 Filter, 3×3 Kernel)
 
@@ -199,7 +171,7 @@ Sequential([
 - Bei nur 2 Conv-Layern wäre 128 Overkill
 - Erhöhtes Overfitting-Risiko auf kleinem Dataset
 
-### 5.2 Pooling Layers
+### 4.2 Pooling Layers
 
 **MaxPooling2D((2, 2)) nach jeder Conv-Layer**
 
@@ -219,7 +191,7 @@ Sequential([
    - (3,3) würde zu aggressive Dimensionsreduktion verursachen
    - Information würde zu schnell verloren gehen
 
-### 5.3 Dense Layers
+### 4.3 Dense Layers
 
 #### Dense(128 units, ReLU)
 
@@ -262,9 +234,9 @@ Sequential([
 
 ---
 
-## 6. Training-Konfiguration (train.py)
+## 5. Training-Konfiguration (train.py)
 
-### 6.1 Optimizer: Adam
+### 5.1 Optimizer: Adam
 
 **Gewählt statt SGD oder RMSprop**
 
@@ -281,14 +253,14 @@ Sequential([
 | RMSprop | Mittel (15 Epochs) | 94% |
 | **Adam** | **Schnell (10 Epochs)** | **96%** |
 
-### 6.2 Loss Function: Sparse Categorical Crossentropy
+### 5.2 Loss Function: Sparse Categorical Crossentropy
 
 **Begründung**:
 - Labels sind integer-kodiert (0-42), nicht One-Hot
 - Spart Speicher und Rechenzeit
 - Mathematisch äquivalent zu Categorical Crossentropy
 
-### 6.3 Epochs: 10
+### 5.3 Epochs: 10
 
 **Gewählter Wert**: `epochs=10`
 
@@ -309,7 +281,7 @@ Sequential([
 - 5 Epochs: Modell hat noch nicht vollständig konvergiert (~92% Accuracy)
 - Verschwendetes Potential
 
-### 6.4 Batch Size: 32
+### 5.4 Batch Size: 32
 
 **Gewählter Wert**: `batch_size=32`
 
@@ -335,7 +307,7 @@ Sequential([
 
 ---
 
-## 7. Evaluation (evaluate.py)
+## 6. Evaluation (evaluate.py)
 
 ### Metriken
 
@@ -351,7 +323,7 @@ Sequential([
 
 ---
 
-## 8. Visualisierung (utils.py)
+## 7. Visualisierung (utils.py)
 
 ### Matplotlib Backend: TkAgg
 
@@ -371,7 +343,7 @@ Zwei Subplots:
 
 ---
 
-## 9. Warum diese Architektur funktioniert
+## 8. Warum diese Architektur funktioniert
 
 ### Theoretische Grundlage
 
@@ -411,7 +383,7 @@ Zwei Subplots:
 
 ---
 
-## 10. Erwartete Ergebnisse
+## 9. Erwartete Ergebnisse
 
 ### Performance-Metriken
 
@@ -431,9 +403,9 @@ Zwei Subplots:
 
 ---
 
-## 11. Verbesserungsmöglichkeiten (für zukünftige Arbeiten)
+## 10. Verbesserungsmöglichkeiten (für zukünftige Arbeiten)
 
-### 11.1 Data Augmentation
+### 10.1 Data Augmentation
 
 ```python
 ImageDataGenerator(
@@ -447,65 +419,23 @@ ImageDataGenerator(
 
 **Erwartete Verbesserung**: +1-2% Accuracy
 
-### 11.2 Transfer Learning
+### 10.2 Transfer Learning
 
 - **Pre-trained Models**: MobileNetV2, EfficientNet
 - **Fine-Tuning**: Nur letzte Layer trainieren
 - **Vorteil**: Bessere Feature-Extraktion, weniger Trainingsdaten nötig
 
-### 11.3 Ensemble Methods
+### 10.3 Ensemble Methods
 
 - Mehrere Modelle trainieren und Predictions mitteln
 - **Erwartete Verbesserung**: +1-3% Accuracy
 
-### 11.4 Class Balancing
+### 10.4 Class Balancing
 
 - Über-/Untersampling seltener/häufiger Klassen
 - Weighted Loss Function
 
----
-
-## 12. Fehlerbehandlung
-
-### Häufige Probleme und Lösungen
-
-#### Problem: Kaggle API Authentifizierung fehlgeschlagen
-
-```
-OSError: Could not find kaggle.json
-```
-
-**Lösung**:
-```bash
-# kaggle.json erstellen mit deinem API Token
-mkdir ~/.kaggle
-echo '{"username":"xxx","key":"xxx"}' > ~/.kaggle/kaggle.json
-chmod 600 ~/.kaggle/kaggle.json
-```
-
-#### Problem: GPU nicht erkannt
-
-```
-Could not load dynamic library 'libcudart.so'
-```
-
-**Lösung**:
-- Training läuft trotzdem auf CPU (langsamer)
-- Optional: CUDA Toolkit installieren für GPU-Support
-
-#### Problem: Matplotlib zeigt keine Plots
-
-```
-UserWarning: Matplotlib is currently using agg
-```
-
-**Lösung**:
-- Backend bereits auf TkAgg gesetzt in `utils.py`
-- Falls Problem bleibt: `pip install tk` oder interaktiven Modus verwenden
-
----
-
-## 13. Projektdurchführung
+## 11. Projektdurchführung
 
 ### Timeline
 
@@ -523,7 +453,7 @@ Dieses Projekt wurde als akademisches Deep Learning Assignment entwickelt, mit F
 
 ---
 
-## 14. Referenzen und Weiterführende Literatur
+## 12. Referenzen und Weiterführende Literatur
 
 ### Papers
 
@@ -539,27 +469,14 @@ Dieses Projekt wurde als akademisches Deep Learning Assignment entwickelt, mit F
 
 ---
 
-## 15. Fazit
+## 13. Fazit
 
 Dieses Projekt demonstriert, dass eine **einfache, gut durchdachte CNN-Architektur** State-of-the-Art Ergebnisse auf dem GTSRB Dataset erzielen kann. Die Schlüssel zum Erfolg waren:
 
-1. ✅ **Optimale Hyperparameter**: Sorgfältige Wahl von Batch Size, Epochs, Dropout
-2. ✅ **Balancierte Architektur**: Nicht zu tief, nicht zu flach
-3. ✅ **Effektive Regularisierung**: Dropout verhindert Overfitting
-4. ✅ **Standardisierte Pipeline**: Reproduzierbare, modulare Code-Struktur
+1. **Optimale Hyperparameter**: Sorgfältige Wahl von Batch Size, Epochs, Dropout
+2. **Balancierte Architektur**: Nicht zu tief, nicht zu flach
+3. **Effektive Regularisierung**: Dropout verhindert Overfitting
+4. **Standardisierte Pipeline**: Reproduzierbare, modulare Code-Struktur
 
 **Gesamtbewertung**: Das Modell erreicht ~96% Test Accuracy mit nur 10 Trainings-Epochen und ist produktionsreif für Echtzeit-Verkehrsschilderkennung.
 
----
-
-## Lizenz
-
-Dieses Projekt wurde für akademische Zwecke entwickelt. Der GTSRB-Datensatz unterliegt den Lizenzbedingungen der Ruhr-Universität Bochum.
-
-## Kontakt
-
-Bei Fragen zum Projekt wenden Sie sich bitte an Ihren Dozenten oder erstellen Sie ein Issue im Repository.
-
----
-
-**Erstellt im Rahmen des Deep Learning Kurses | FHNW Business AI**
