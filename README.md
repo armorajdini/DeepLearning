@@ -19,3 +19,7 @@ This project demonstrates how to build, train, and evaluate a CNN model using th
 ---
 
 ## 🏗️ Project Structure
+
+## Data
+
+# Data preprocessing 
